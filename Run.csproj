@@ -1,0 +1,9 @@
+<Project Sdk="SmallSharp/2.3.0">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <!-- 👇 allows c# file to override the TF via a #:property -->
+    <TargetFramework Condition="$(TargetFramework) == ''">net10.0</TargetFramework>
+  </PropertyGroup>
+
+</Project>
