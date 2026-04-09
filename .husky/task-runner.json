@@ -1,0 +1,33 @@
+{
+   "$schema": "https://alirezanet.github.io/Husky.Net/schema.json",
+   "variables": [
+      {
+         "name": "branch-name",
+         "command": "git",
+         "args": [
+            "symbolic-ref",
+            "--short",
+            "-q",
+            "HEAD"
+         ]
+      }
+   ],
+   "tasks": [
+      {
+         "name": "lint-commit-msg",
+         "command": "dotnet",
+         "group": "commit-msg",
+         "args": [
+            "run",
+            "--file",
+            "./lint-commit-msg.cs",
+            "--verbosity",
+            "quiet",
+            "--property:WarningLevel=0",
+            "--no-launch-profile",
+            "--",
+            "${args}"
+         ]
+      }
+   ]
+}
